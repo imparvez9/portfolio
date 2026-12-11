@@ -1,0 +1,675 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S.Parvez — The Transformation Portfolio</title>
+  <style>
+    :root {
+      --bg: #faf5ee;
+      --surface: #ffffff;
+      --surface-warm: #f3eadc;
+      --ink: #16212b;
+      --muted: #52606d;
+      --terracotta: #d95d39;
+      --terracotta-soft: rgba(217, 93, 57, 0.13);
+      --forest: #1b4d3e;
+      --forest-soft: rgba(27, 77, 62, 0.12);
+      --indigo: #2b3a67;
+      --indigo-soft: rgba(43, 58, 103, 0.12);
+      --ochre: #c88a1e;
+      --border: rgba(22, 33, 43, 0.12);
+      --shadow: 0 14px 34px rgba(22, 33, 43, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Trebuchet MS", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--terracotta); font-weight: 600; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(250, 245, 238, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      height: 64px;
+    }
+    .brand {
+      font-weight: 800; font-size: 1.05rem; letter-spacing: 0.6px;
+      color: var(--forest); display: flex; align-items: center; gap: 8px;
+    }
+    .brand-chip {
+      background: var(--terracotta); color: #fff;
+      font-size: 0.72rem; padding: 2px 8px; border-radius: 999px;
+    }
+    .nav { display: flex; gap: 18px; font-size: 0.9rem; }
+    .nav a { color: var(--muted); font-weight: 600; }
+    .nav a:hover, .nav a.active { color: var(--terracotta); text-decoration: none; }
+
+    .mob-btn {
+      display: none; background: var(--surface); border: 1px solid var(--border);
+      color: var(--ink); padding: 6px 11px; border-radius: 8px; font-size: 1rem; cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 54px 0 58px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(217, 93, 57, 0.11), transparent 40%),
+        radial-gradient(circle at 15% 80%, rgba(27, 77, 62, 0.10), transparent 42%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-block; background: var(--forest-soft); color: var(--forest);
+      padding: 5px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: 2.9rem; line-height: 1.12; color: var(--ink); margin-bottom: 10px;
+    }
+    .hero h1 span { color: var(--terracotta); }
+    .hero-sub { font-size: 1.05rem; color: var(--indigo); font-weight: 700; margin-bottom: 14px; }
+    .hero-copy { color: var(--muted); font-size: 0.98rem; margin-bottom: 22px; max-width: 580px; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .btn {
+      padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); text-decoration: none; }
+    .btn-main { background: var(--terracotta); color: #fff; border-color: var(--terracotta); }
+    .btn-alt { background: var(--forest); color: #fff; border-color: var(--forest); }
+
+    .meta-line {
+      display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.85rem; color: var(--muted);
+    }
+
+    /* Character Showcase Card */
+    .avatar-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 22px; text-align: center; box-shadow: var(--shadow);
+    }
+    .avatar-stage-label {
+      display: inline-block; font-size: 0.78rem; font-weight: 800;
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+      background: var(--terracotta-soft); color: var(--terracotta);
+    }
+    .boy-svg { width: 210px; height: 220px; margin: 0 auto; display: block; }
+    .avatar-caption { font-weight: 700; font-size: 1rem; color: var(--ink); margin-top: 6px; }
+    .avatar-sub { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+    /* Sections */
+    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    .sec-tag {
+      font-size: 0.76rem; text-transform: uppercase; letter-spacing: 1.4px;
+      font-weight: 800; color: var(--terracotta); margin-bottom: 6px;
+    }
+    .sec-title { font-size: 1.85rem; color: var(--ink); margin-bottom: 8px; }
+    .sec-intro { color: var(--muted); max-width: 660px; margin-bottom: 28px; font-size: 0.96rem; }
+
+    /* Interactive Boy Transformation Section */
+    .transform-layout {
+      display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 28px; align-items: start;
+    }
+    .stage-picker { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .picker-btn {
+      text-align: left; padding: 13px 16px; border-radius: 12px;
+      background: var(--surface); border: 1.5px solid var(--border);
+      color: var(--ink); font-weight: 700; font-size: 0.9rem; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: all 0.18s ease;
+    }
+    .picker-btn.active {
+      border-color: var(--terracotta); background: var(--terracotta-soft); color: var(--terracotta);
+    }
+
+    .story-cards { display: flex; flex-direction: column; gap: 16px; }
+    .t-card {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 20px 22px; box-shadow: var(--shadow);
+      cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .t-card:hover { transform: translateY(-2px); }
+    .t-card.active { border-color: var(--forest); background: #fffdfb; }
+    .t-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .t-phase { font-size: 0.78rem; font-weight: 800; color: var(--forest); text-transform: uppercase; }
+    .t-score {
+      background: var(--indigo-soft); color: var(--indigo);
+      font-weight: 800; font-size: 0.85rem; padding: 3px 10px; border-radius: 999px;
+    }
+    .t-name { font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
+    .t-inst { font-size: 0.88rem; color: var(--terracotta); font-weight: 700; margin-bottom: 8px; }
+    .t-desc { font-size: 0.93rem; color: var(--muted); }
+
+    /* Research Card (Forest Theme) */
+    .research-box {
+      background: var(--forest); color: #f7faf8;
+      border-radius: 20px; padding: 28px; box-shadow: var(--shadow);
+    }
+    .r-pill {
+      display: inline-block; background: rgba(255, 255, 255, 0.15);
+      color: #fde68a; font-size: 0.78rem; font-weight: 700;
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .r-title { font-size: 1.38rem; font-weight: 800; line-height: 1.3; margin-bottom: 10px; }
+    .r-summary { color: #e2ece8; font-size: 0.96rem; margin-bottom: 20px; }
+    .r-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .r-item {
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px; padding: 14px;
+    }
+    .r-item strong { display: block; color: #fde68a; font-size: 0.82rem; text-transform: uppercase; margin-bottom: 4px; }
+    .r-item span { font-size: 0.9rem; color: #f1f5f9; }
+
+    /* Skills & Certifications (Indigo & Ochre Accents) */
+    .sc-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px; }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px; box-shadow: var(--shadow);
+    }
+    .panel h3 { font-size: 1.12rem; margin-bottom: 14px; color: var(--indigo); }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .s-pill {
+      background: var(--surface-warm); border: 1px solid var(--border);
+      padding: 8px 13px; border-radius: 10px; font-size: 0.88rem;
+    }
+    .s-pill strong { color: var(--ink); }
+    .s-pill em { font-style: normal; color: var(--muted); font-size: 0.8rem; }
+
+    .cert-row {
+      padding: 12px 0; border-bottom: 1px dashed var(--border);
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    }
+    .cert-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .cert-name { font-weight: 700; font-size: 0.94rem; }
+    .cert-sub { font-size: 0.82rem; color: var(--muted); }
+    .cert-badge {
+      background: rgba(200, 138, 30, 0.16); color: #9a6508;
+      font-weight: 800; font-size: 0.8rem; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    }
+
+    /* Achievements (Terracotta & Warm Cards) */
+    .ach-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .ach-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-top: 4px solid var(--terracotta);
+      border-radius: 14px; padding: 20px; box-shadow: var(--shadow);
+    }
+    .ach-card:nth-child(2) { border-top-color: var(--forest); }
+    .ach-card:nth-child(3) { border-top-color: var(--indigo); }
+    .ach-card:nth-child(4) { border-top-color: var(--ochre); }
+    .ach-kicker { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .ach-title { font-size: 1.06rem; font-weight: 800; margin-bottom: 8px; }
+    .ach-text { font-size: 0.9rem; color: var(--muted); }
+    .quote-box {
+      margin-top: 10px; padding: 9px 11px; border-radius: 8px;
+      background: var(--surface-warm); font-size: 0.86rem; font-weight: 700; color: var(--ink);
+    }
+
+    /* Leadership & Community */
+    .comm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .comm-card {
+      background: var(--surface-warm); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .comm-tag {
+      display: inline-block; background: var(--indigo); color: #fff;
+      font-size: 0.74rem; font-weight: 800; padding: 3px 9px; border-radius: 6px; margin-bottom: 10px;
+    }
+    .comm-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; }
+    .comm-desc { font-size: 0.9rem; color: var(--muted); }
+
+    footer {
+      padding: 34px 0 46px; text-align: center; color: var(--muted); font-size: 0.88rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .transform-layout, .sc-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.3rem; }
+    }
+
+    @media (max-width: 680px) {
+      .mob-btn { display: inline-block; }
+      .nav {
+        display: none; position: absolute; top: 64px; left: 0; right: 0;
+        flex-direction: column; gap: 12px; padding: 16px 22px;
+        background: var(--surface); border-bottom: 1px solid var(--border);
+      }
+      .nav.open { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#top" class="brand">S.PARVEZ <span class="brand-chip">CSE '29</span></a>
+      <button class="mob-btn" id="mobBtn" aria-label="Menu">☰</button>
+      <nav class="nav" id="navMenu">
+        <a href="#transformation">Transformation</a>
+        <a href="#research">Research</a>
+        <a href="#skills">Skills</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#community">Community</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Sreenidhi University • 2nd Year B.Tech CSE • Hyderabad</div>
+        <h1>Hi, I'm <span>S.Parvez</span>.</h1>
+        <div class="hero-sub">From Curious Schoolboy to CSE Builder & Molecular Researcher</div>
+        <p class="hero-copy">
+          I am a second-year Computer Science and Engineering undergraduate building a strong foundation in programming, computational research (DFT), writing, design, and community service.
+        </p>
+        <div class="actions">
+          <a class="btn btn-main" href="#transformation">See My Transformation</a>
+          <a class="btn btn-alt" href="https://github.com/imparvez9" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/parvez-profile" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="mailto:sparvez9390@gmail.com">Email</a>
+        </div>
+        <div class="meta-line">
+          <span>📞 +91 9390396961</span>
+          <span>✉️ sparvez9390@gmail.com</span>
+          <span>📍 Hyderabad, Telangana</span>
+        </div>
+      </div>
+
+      <div class="avatar-card">
+        <div class="avatar-stage-label" id="heroStagePill">Current Stage • B.Tech CSE</div>
+        <svg class="boy-svg" viewBox="0 0 220 230" id="boyCharacter" aria-label="Illustrated boy character showing academic transformation">
+          <circle cx="110" cy="115" r="88" fill="#f3eadc" stroke="#d95d39" stroke-width="2" stroke-dasharray="5 5" />
+
+          <path id="boyShirt" d="M52 198 C54 156, 80 142, 110 142 C140 142, 166 156, 168 198 Z" fill="#1b4d3e" />
+          <path d="M95 143 L110 162 L125 143" fill="none" stroke="#faf5ee" stroke-width="3" stroke-linecap="round" />
+
+          <rect x="98" y="120" width="24" height="26" rx="10" fill="#e0a97d" />
+          <circle cx="110" cy="92" r="34" fill="#e7b48a" />
+
+          <path d="M76 86 C76 54, 144 54, 144 86 C138 72, 122 68, 110 68 C94 68, 82 74, 76 86 Z" fill="#1e242b" />
+
+          <path d="M89 84 Q96 80 102 84" stroke="#1e242b" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          <path d="M118 84 Q124 80 131 84" stroke="#1e242b" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          <circle cx="96" cy="92" r="4" fill="#16212b" />
+          <circle cx="124" cy="92" r="4" fill="#16212b" />
+          <circle cx="97.5" cy="90.5" r="1.4" fill="#fff" />
+          <circle cx="125.5" cy="90.5" r="1.4" fill="#fff" />
+
+          <g id="boyGlasses" opacity="1">
+            <rect x="85" y="85" width="22" height="14" rx="4" fill="none" stroke="#2b3a67" stroke-width="2.2" />
+            <rect x="113" y="85" width="22" height="14" rx="4" fill="none" stroke="#2b3a67" stroke-width="2.2" />
+            <line x1="107" y1="92" x2="113" y2="92" stroke="#2b3a67" stroke-width="2.2" />
+          </g>
+
+          <path d="M100 107 Q110 115 120 107" stroke="#7c4727" stroke-width="2.6" fill="none" stroke-linecap="round" />
+
+          <g id="propStage1" opacity="0">
+            <rect x="74" y="164" width="72" height="34" rx="5" fill="#d95d39" />
+            <rect x="80" y="168" width="60" height="26" rx="3" fill="#fffdf9" />
+            <line x1="110" y1="168" x2="110" y2="194" stroke="#d95d39" stroke-width="2" />
+          </g>
+
+          <g id="propStage2" opacity="0">
+            <circle cx="165" cy="62" r="18" fill="#2b3a67" />
+            <text x="165" y="67" text-anchor="middle" fill="#fde68a" font-size="13" font-weight="bold">π / Σ</text>
+          </g>
+
+          <g id="propStage3" opacity="1">
+            <rect x="66" y="166" width="88" height="34" rx="6" fill="#2b3a67" />
+            <rect x="73" y="171" width="74" height="22" rx="3" fill="#38bdf8" opacity="0.25" />
+            <text x="110" y="186" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">&lt;/&gt; DFT</text>
+          </g>
+        </svg>
+        <div class="avatar-caption" id="heroAvatarCaption">B.Tech CSE • 8.8 CGPA</div>
+        <div class="avatar-sub" id="heroAvatarSub">Coding, DFT research, competitions & impact</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- COMPLETE BOY TRANSFORMATION SECTION -->
+    <section id="transformation">
+      <div class="sec-tag">The Boy Transformation</div>
+      <h2 class="sec-title">Watch the Journey: School → Inter → B.Tech</h2>
+      <p class="sec-intro">
+        Click any stage below to see how the story—and the character—evolves from disciplined school learning to analytical intermediate rigor and B.Tech computer science research.
+      </p>
+
+      <div class="transform-layout">
+        <div>
+          <div class="stage-picker">
+            <button class="picker-btn" data-stage="1">
+              <span>1. School Boy (Class X)</span>
+              <span>95.0%</span>
+            </button>
+            <button class="picker-btn" data-stage="2">
+              <span>2. Inter Scholar (Class XII)</span>
+              <span>96.3%</span>
+            </button>
+            <button class="picker-btn active" data-stage="3">
+              <span>3. B.Tech CSE Builder</span>
+              <span>8.8 CGPA</span>
+            </button>
+          </div>
+
+          <div class="avatar-card">
+            <div class="avatar-stage-label" id="tStagePill">Stage 3 • The Builder & Researcher</div>
+            <div id="tCloneSlot"></div>
+            <div class="avatar-caption" id="tStageTitle">B.Tech CSE (2025–2029)</div>
+            <div class="avatar-sub" id="tStageQuote">"From textbook fundamentals to DFT research & code."</div>
+          </div>
+        </div>
+
+        <div class="story-cards">
+          <div class="t-card" data-stage="1">
+            <div class="t-head">
+              <span class="t-phase">Stage 1 • The Foundation</span>
+              <span class="t-score">Class X • 95.0% (SSC Board, 2023)</span>
+            </div>
+            <div class="t-name">The Curious Schoolboy — Discipline & Wonder</div>
+            <div class="t-inst">Secondary School</div>
+            <p class="t-desc">
+              Built strong study habits, consistency, and an early love for problem-solving—proving the discipline needed to master core fundamentals from day one.
+            </p>
+          </div>
+
+          <div class="t-card" data-stage="2">
+            <div class="t-head">
+              <span class="t-phase">Stage 2 • The Acceleration</span>
+              <span class="t-score">Class XII • 96.3% (TS Board, 2025)</span>
+            </div>
+            <div class="t-name">The Focused Analyst — Sharper Rigor Under Pressure</div>
+            <div class="t-inst">Intermediate</div>
+            <p class="t-desc">
+              Stepped into heavier science and mathematics coursework and raised my score even higher—building the analytical focus that prepared me for engineering and computational science.
+            </p>
+          </div>
+
+          <div class="t-card active" data-stage="3">
+            <div class="t-head">
+              <span class="t-phase">Stage 3 • The Builder & Researcher</span>
+              <span class="t-score">B.Tech CSE • 8.8 / 10 CGPA (2025–2029)</span>
+            </div>
+            <div class="t-name">The Tech & Research Creator — Theory into Action</div>
+            <div class="t-inst">Sreenidhi University, Hyderabad (2nd Year)</div>
+            <p class="t-desc">
+              Transformed academic foundations into hands-on execution: coding in Java, Python, and C, conducting DFT small-molecule research, competing in contests, and volunteering in the community.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH SPOTLIGHT -->
+    <section id="research">
+      <div class="sec-tag">Research Experience</div>
+      <h2 class="sec-title">Summer Research Internship</h2>
+      <p class="sec-intro">Hands-on undergraduate research exploring computational structure–property relationships.</p>
+
+      <div class="research-box">
+        <span class="r-pill">1 MAY 2026 – 30 JUNE 2026 • CERTIFIED RESEARCH</span>
+        <div class="r-title">DFT-Based Computational Study of Structure–Property Relationships in Small Molecules</div>
+        <p class="r-summary">
+          Selected for a summer research internship focused on computational studies of small molecules using Density Functional Theory (DFT).
+        </p>
+        <div class="r-grid">
+          <div class="r-item">
+            <strong>Research Focus</strong>
+            <span>Investigating structure–property relationships in small molecules.</span>
+          </div>
+          <div class="r-item">
+            <strong>Method Used</strong>
+            <span>Density Functional Theory (DFT) computational study.</span>
+          </div>
+          <div class="r-item">
+            <strong>Achievement</strong>
+            <span>Successfully completed the internship and received an official certificate.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS & CERTIFICATIONS -->
+    <section id="skills">
+      <div class="sec-tag">Technical Stack & Credentials</div>
+      <h2 class="sec-title">Skills & Certifications</h2>
+      <p class="sec-intro">Core programming foundations, CS concepts, and verified certifications.</p>
+
+      <div class="sc-grid">
+        <div class="panel">
+          <h3>Technical Skills</h3>
+          <div class="skill-pills">
+            <div class="s-pill"><strong>Java</strong> <em>(Fundamentals)</em></div>
+            <div class="s-pill"><strong>Python</strong> <em>(Basic)</em></div>
+            <div class="s-pill"><strong>C</strong> <em>(Basic)</em></div>
+            <div class="s-pill"><strong>JavaScript</strong> <em>(Beginner)</em></div>
+            <div class="s-pill"><strong>HTML</strong> <em>(Basic)</em></div>
+            <div class="s-pill"><strong>CSS</strong> <em>(Beginner)</em></div>
+            <div class="s-pill"><strong>OOP</strong> <em>(Core Concept)</em></div>
+            <div class="s-pill"><strong>Data Structures</strong> <em>(Fundamentals)</em></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Certifications</h3>
+          <div class="cert-row">
+            <div>
+              <div class="cert-name">Programming in Java — NPTEL</div>
+              <div class="cert-sub">National Programme on Technology Enhanced Learning</div>
+            </div>
+            <span class="cert-badge">87%</span>
+          </div>
+          <div class="cert-row">
+            <div>
+              <div class="cert-name">AI Fluency Framework and Foundations</div>
+              <div class="cert-sub">Claude Academy</div>
+            </div>
+            <span class="cert-badge">Certified</span>
+          </div>
+          <div class="cert-row">
+            <div>
+              <div class="cert-name">PGDCA</div>
+              <div class="cert-sub">Post Graduate Diploma in Computer Applications • Goodlife Ministries Society</div>
+            </div>
+            <span class="cert-badge">Diploma</span>
+          </div>
+          <div class="cert-row">
+            <div>
+              <div class="cert-name">Communication Skills</div>
+              <div class="cert-sub">TCS</div>
+            </div>
+            <span class="cert-badge">Certified</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS & COMPETITIONS -->
+    <section id="achievements">
+      <div class="sec-tag">Achievements & Competitions</div>
+      <h2 class="sec-title">Competitions, Writing & Design</h2>
+      <p class="sec-intro">Recognizing technical drive, thoughtful writing, visual creativity, and active participation.</p>
+
+      <div class="ach-grid">
+        <div class="ach-card">
+          <div class="ach-kicker">Competition</div>
+          <div class="ach-title">MIT Competition — Runner-Up</div>
+          <p class="ach-text">Secured Runner-up position in a competition conducted by Sreenidhi University and received an official certificate.</p>
+        </div>
+
+        <div class="ach-card">
+          <div class="ach-kicker">Writing • Oct 2026 • 92 Marks</div>
+          <div class="ach-title">People's Reflections Writing Competition</div>
+          <p class="ach-text">Received an e-certificate with 92 marks for submitting an original article.</p>
+          <div class="quote-box">"When Farmers Give Land Back to Water"</div>
+        </div>
+
+        <div class="ach-card">
+          <div class="ach-kicker">Design • Individual Entry</div>
+          <div class="ach-title">Telangana Godavari Pushkaralu 2027</div>
+          <p class="ach-text">Logo and Tagline Design Competition entry crafted individually.</p>
+          <div class="quote-box">"The Glory of Telangana in Every Drop"</div>
+        </div>
+
+        <div class="ach-card">
+          <div class="ach-kicker">Hands-On Learning</div>
+          <div class="ach-title">Hackathons & Workshops</div>
+          <p class="ach-text">Participated in hackathons and attended technical workshops to build practical problem-solving skills.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADERSHIP & COMMUNITY -->
+    <section id="community" style="border-bottom:none;">
+      <div class="sec-tag">Extracurricular Activities</div>
+      <h2 class="sec-title">Leadership & Community</h2>
+      <p class="sec-intro">Engaging with technical communities, campus service, and local school outreach.</p>
+
+      <div class="comm-grid">
+        <div class="comm-card">
+          <span class="comm-tag">IEEE</span>
+          <div class="comm-title">Student Member, IEEE</div>
+          <p class="comm-desc">Student member of the Institute of Electrical and Electronics Engineers.</p>
+        </div>
+
+        <div class="comm-card">
+          <span class="comm-tag">NSS</span>
+          <div class="comm-title">Active NSS Volunteer</div>
+          <p class="comm-desc">Active National Service Scheme (NSS) volunteer at Sreenidhi University.</p>
+        </div>
+
+        <div class="comm-card">
+          <span class="comm-tag">SOCIAL INTERNSHIP</span>
+          <div class="comm-title">Government School Outreach</div>
+          <p class="comm-desc">Completed a social internship at a government school and received a certificate.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>S. Parvez</strong> • B.Tech CSE (2nd Year), Sreenidhi University • Hyderabad, Telangana, India</p>
+      <p style="margin-top:6px;">
+        <a href="mailto:sparvez9390@gmail.com">sparvez9390@gmail.com</a> • +91 9390396961 •
+        <a href="https://github.com/imparvez9" target="_blank" rel="noopener">GitHub</a> •
+        <a href="https://www.linkedin.com/in/parvez-profile" target="_blank" rel="noopener">LinkedIn</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const stageData = {
+      1: {
+        pill: "Stage 1 • School Boy (Class X)",
+        shirt: "#d95d39",
+        glasses: "0",
+        p1: "1", p2: "0", p3: "0",
+        title: "Class X • 95.0% (2023)",
+        sub: "Curious schoolboy building discipline & study habits",
+        quote: "\"Strong roots in discipline and curiosity.\""
+      },
+      2: {
+        pill: "Stage 2 • Inter Scholar (Class XII)",
+        shirt: "#2b3a67",
+        glasses: "1",
+        p1: "0", p2: "1", p3: "0",
+        title: "Class XII • 96.3% (2025)",
+        sub: "Focused analytical learner sharpening math & science",
+        quote: "\"Rising higher under tougher academic rigor.\""
+      },
+      3: {
+        pill: "Stage 3 • B.Tech CSE Builder",
+        shirt: "#1b4d3e",
+        glasses: "1",
+        p1: "0", p2: "0", p3: "1",
+        title: "B.Tech CSE • 8.8 CGPA (2025–2029)",
+        sub: "Coding, DFT research, competitions & community work",
+        quote: "\"Turning knowledge into research, code & real impact.\""
+      }
+    };
+
+    const boySvg = document.getElementById("boyCharacter");
+    const cloneSlot = document.getElementById("tCloneSlot");
+    const heroPill = document.getElementById("heroStagePill");
+    const heroCap = document.getElementById("heroAvatarCaption");
+    const heroSub = document.getElementById("heroAvatarSub");
+
+    const tPill = document.getElementById("tStagePill");
+    const tTitle = document.getElementById("tStageTitle");
+    const tQuote = document.getElementById("tStageQuote");
+
+    const pickerBtns = document.querySelectorAll(".picker-btn");
+    const storyCards = document.querySelectorAll(".t-card");
+
+    function applyBoyStage(stageNum) {
+      const d = stageData[stageNum];
+      if (!d) return;
+
+      document.getElementById("boyShirt").setAttribute("fill", d.shirt);
+      document.getElementById("boyGlasses").setAttribute("opacity", d.glasses);
+      document.getElementById("propStage1").setAttribute("opacity", d.p1);
+      document.getElementById("propStage2").setAttribute("opacity", d.p2);
+      document.getElementById("propStage3").setAttribute("opacity", d.p3);
+
+      heroPill.textContent = d.pill;
+      heroCap.textContent = d.title;
+      heroSub.textContent = d.sub;
+
+      tPill.textContent = d.pill;
+      tTitle.textContent = d.title;
+      tQuote.textContent = d.quote;
+
+      pickerBtns.forEach((b) => b.classList.toggle("active", b.dataset.stage === String(stageNum)));
+      storyCards.forEach((c) => c.classList.toggle("active", c.dataset.stage === String(stageNum)));
+
+      cloneSlot.innerHTML = "";
+      const copy = boySvg.cloneNode(true);
+      copy.removeAttribute("id");
+      cloneSlot.appendChild(copy);
+    }
+
+    pickerBtns.forEach((btn) => {
+      btn.addEventListener("click", () => applyBoyStage(btn.dataset.stage));
+    });
+    storyCards.forEach((card) => {
+      card.addEventListener("click", () => applyBoyStage(card.dataset.stage));
+    });
+
+    applyBoyStage(3);
+
+    const mobBtn = document.getElementById("mobBtn");
+    const navMenu = document.getElementById("navMenu");
+    mobBtn.addEventListener("click", () => navMenu.classList.toggle("open"));
+    navMenu.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => navMenu.classList.remove("open"));
+    });
+  </script>
+</body>
+</html>
